@@ -78,6 +78,32 @@ class KPIOut(ORM):
     review_status: str
     reviewer_note: str | None
     reviewed_at: datetime | None
+    extracted_source_page: int | None = None
+    extracted_source_quote: str | None = None
+    citation_edited_at: datetime | None = None
+    # Character offsets of the cited text in its page, when it was found (for highlighting).
+    quote_span: list[int] | None = None
+
+
+class CitationUpdate(BaseModel):
+    source_page: int = Field(ge=1)
+    source_quote: str = Field(min_length=2, max_length=4000)
+
+
+class CitationCandidateOut(BaseModel):
+    page: int
+    label: str
+    text: str
+    start: int
+    end: int
+    has_value: bool
+    score: float
+
+
+class RecheckOut(BaseModel):
+    checked: int
+    verified: int
+    changed: int
 
 
 class KPIReview(BaseModel):

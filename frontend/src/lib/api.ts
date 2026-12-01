@@ -75,6 +75,21 @@ export interface KPI {
   review_status: ReviewStatus;
   reviewer_note: string | null;
   reviewed_at: string | null;
+  extracted_source_page: number | null;
+  extracted_source_quote: string | null;
+  citation_edited_at: string | null;
+  /** [start, end) character offsets of the cited text in its page, when found. */
+  quote_span: [number, number] | null;
+}
+
+export interface CitationCandidate {
+  page: number;
+  label: string;
+  text: string;
+  start: number;
+  end: number;
+  has_value: boolean;
+  score: number;
 }
 
 export interface Metric {
@@ -190,6 +205,18 @@ export const api = {
     request<{ approved: number }>(`/api/documents/${id}/approve-verified`, {
       method: "POST",
     }),
+
+  updateCitation: (kpiId: number, body: { source_page: number; source_quote: string }) =>
+    request<KPI>(`/api/kpis/${kpiId}/citation`, json("PUT", body)),
+  restoreCitation: (kpiId: number) =>
+    request<KPI>(`/api/kpis/${kpiId}/citation`, { method: "DELETE" }),
+  citationCandidates: (kpiId: number) =>
+    request<CitationCandidate[]>(`/api/kpis/${kpiId}/citation-candidates`),
+  recheckCitations: (docId: number) =>
+    request<{ checked: number; verified: number; changed: number }>(
+      `/api/documents/${docId}/recheck-citations`,
+      { method: "POST" },
+    ),
 
   review: (
     kpiId: number,

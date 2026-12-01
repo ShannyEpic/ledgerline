@@ -69,10 +69,13 @@ async def process_document(db: Session, document_id: int, extractor: Extractor |
 
     normalized = normalize(output.result.kpis, pages)
 
-    # Re-extraction replaces unreviewed values but never overwrites human decisions.
+    # Re-extraction replaces unreviewed values but never overwrites human work: review
+    # decisions and citations a reviewer fixed both survive.
     db.execute(
         delete(KPIValue).where(
-            KPIValue.document_id == doc.id, KPIValue.review_status == ReviewStatus.PENDING
+            KPIValue.document_id == doc.id,
+            KPIValue.review_status == ReviewStatus.PENDING,
+            KPIValue.citation_edited_at.is_(None),
         )
     )
     reviewed = {
@@ -97,6 +100,8 @@ async def process_document(db: Session, document_id: int, extractor: Extractor |
                 extracted_value=k.value,
                 source_page=k.source_page,
                 source_quote=k.source_quote,
+                extracted_source_page=k.source_page,
+                extracted_source_quote=k.source_quote,
                 citation_verified=k.citation_verified,
                 flags=k.flags,
             )

@@ -141,6 +141,10 @@ class KPIValue(Base):
     source_page: Mapped[int] = mapped_column(Integer)
     source_quote: Mapped[str] = mapped_column(Text)
     citation_verified: Mapped[bool] = mapped_column(Boolean, default=False)
+    # The model's citation, kept when a reviewer changes it (audit trail, "restore").
+    extracted_source_page: Mapped[int | None] = mapped_column(Integer)
+    extracted_source_quote: Mapped[str | None] = mapped_column(Text)
+    citation_edited_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     flags: Mapped[list] = mapped_column(JSON, default=list)
 
     review_status: Mapped[str] = mapped_column(String(10), default=ReviewStatus.PENDING, index=True)

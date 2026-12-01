@@ -4,44 +4,269 @@ import Link from "next/link";
 import { useParams, useSearchParams } from "next/navigation";
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Button, Card, Empty, ErrorNote, Spinner, StatusBadge } from "@/components/ui";
-import { api, type KPI, type Page } from "@/lib/api";
+import { api, type CitationCandidate, type KPI, type Page } from "@/lib/api";
 import { FLAG_TEXT, formatValue, METRIC_LABELS, METRIC_ORDER } from "@/lib/format";
 import { useData } from "@/lib/use-data";
 
-function escapeRegExp(s: string) {
-  return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+type Highlight = { start: number; end: number; kind: "quote" | "candidate"; active?: boolean };
+type CitationDraft = { kpiId: number; page: number; quote: string };
+
+/** The API counts characters as Unicode code points; JS strings index UTF-16 units. */
+function toUtf16Index(text: string, codePoint: number): number {
+  if (!/[\uD800-\uDFFF]/.test(text)) return codePoint;
+  let i = 0;
+  for (let n = 0; n < codePoint && i < text.length; n++) {
+    const c = text.charCodeAt(i);
+    i += c >= 0xd800 && c <= 0xdbff ? 2 : 1;
+  }
+  return i;
 }
 
-/** Render page text with the cited quote highlighted (whitespace-insensitive match). */
-function PageText({ page, quote }: { page: Page; quote: string | null }) {
-  const markRef = useRef<HTMLElement>(null);
-  const parts = useMemo(() => {
-    if (!quote) return null;
-    const words = quote.trim().split(/\s+/).map(escapeRegExp);
-    if (!words.length) return null;
-    const m = new RegExp(words.join("\\s+"), "i").exec(page.text);
-    if (!m) return null;
-    return [page.text.slice(0, m.index), m[0], page.text.slice(m.index + m[0].length)];
-  }, [page.text, quote]);
+/**
+ * Page text with highlights: the cited quote (yellow) and, when the quote wasn't found,
+ * related lines (blue). Selecting text reports it so it can become the citation.
+ */
+function PageText({
+  page,
+  highlights,
+  onSelectText,
+}: {
+  page: Page;
+  highlights: Highlight[];
+  onSelectText: (text: string) => void;
+}) {
+  const preRef = useRef<HTMLPreElement>(null);
+  const focusRef = useRef<HTMLElement>(null);
+
+  const segments = useMemo(() => {
+    const text = page.text;
+    const valid = highlights
+      .map((h) => ({ ...h, start: toUtf16Index(text, h.start), end: toUtf16Index(text, h.end) }))
+      .filter((h) => h.start >= 0 && h.end <= text.length && h.end > h.start)
+      // The quote wins over any candidate it overlaps.
+      .sort((a, b) => (a.kind === b.kind ? a.start - b.start : a.kind === "quote" ? -1 : 1));
+    const kept: Highlight[] = [];
+    for (const h of valid) {
+      if (!kept.some((k) => h.start < k.end && k.start < h.end)) kept.push(h);
+    }
+    kept.sort((a, b) => a.start - b.start);
+    const out: { text: string; h?: Highlight }[] = [];
+    let pos = 0;
+    for (const h of kept) {
+      if (h.start > pos) out.push({ text: text.slice(pos, h.start) });
+      out.push({ text: text.slice(h.start, h.end), h });
+      pos = h.end;
+    }
+    if (pos < text.length) out.push({ text: text.slice(pos) });
+    return out;
+  }, [page.text, highlights]);
+
+  let focusIdx = segments.findIndex((s) => s.h?.kind === "quote");
+  if (focusIdx < 0) focusIdx = segments.findIndex((s) => s.h?.active);
+  if (focusIdx < 0) focusIdx = segments.findIndex((s) => s.h);
+  const focusKey = focusIdx >= 0 ? `${page.number}:${segments[focusIdx].h?.start}` : null;
 
   useEffect(() => {
-    markRef.current?.scrollIntoView({ block: "center", behavior: "smooth" });
-  }, [parts]);
+    if (focusKey) focusRef.current?.scrollIntoView({ block: "center", behavior: "smooth" });
+  }, [focusKey]);
 
   return (
-    <pre className="whitespace-pre-wrap break-words font-mono text-[12.5px] leading-relaxed text-slate-800">
-      {parts ? (
-        <>
-          {parts[0]}
-          <mark ref={markRef} className="quote">
-            {parts[1]}
-          </mark>
-          {parts[2]}
-        </>
-      ) : (
-        page.text || <span className="text-muted">(empty page)</span>
-      )}
+    <pre
+      ref={preRef}
+      onMouseUp={() => {
+        const sel = window.getSelection();
+        if (!sel || sel.isCollapsed || !sel.rangeCount || !preRef.current) return;
+        if (!preRef.current.contains(sel.getRangeAt(0).commonAncestorContainer)) return;
+        const text = sel.toString().replace(/\s+/g, " ").trim();
+        if (text.length >= 2) onSelectText(text);
+      }}
+      className="whitespace-pre-wrap break-words font-mono text-[12.5px] leading-relaxed text-slate-800 selection:bg-emerald-200"
+    >
+      {page.text
+        ? segments.map((s, i) =>
+            s.h ? (
+              <mark
+                key={i}
+                ref={i === focusIdx ? focusRef : undefined}
+                className={s.h.kind === "quote" ? "quote" : `candidate${s.h.active ? " active" : ""}`}
+              >
+                {s.text}
+              </mark>
+            ) : (
+              <Fragment key={i}>{s.text}</Fragment>
+            ),
+          )
+        : <span className="text-muted">(empty page)</span>}
     </pre>
+  );
+}
+
+function citationStatus(kpi: KPI): { label: string; tone: string } {
+  if (kpi.flags.includes("citation_not_found"))
+    return { label: "Quote not found in document", tone: "bg-amber-50 text-amber-800" };
+  if (kpi.flags.includes("value_not_in_quote"))
+    return { label: "Number not in quote", tone: "bg-amber-50 text-amber-800" };
+  if (kpi.citation_edited_at) return { label: "Set by reviewer", tone: "bg-sky-50 text-sky-800" };
+  return { label: "Found on page", tone: "bg-emerald-50 text-emerald-800" };
+}
+
+/** The cited text for the selected value, and the tools to fix it. */
+function CitationPanel({
+  kpi,
+  pages,
+  draft,
+  candidates,
+  activeCandidate,
+  busy,
+  error,
+  onDraft,
+  onSave,
+  onRestore,
+  onShowCandidate,
+}: {
+  kpi: KPI;
+  pages: Page[];
+  draft: CitationDraft | null;
+  candidates: CitationCandidate[] | null;
+  activeCandidate: number | null;
+  busy: boolean;
+  error: string | null;
+  onDraft: (d: CitationDraft | null) => void;
+  onSave: (page: number, quote: string) => void;
+  onRestore: () => void;
+  onShowCandidate: (i: number) => void;
+}) {
+  const status = citationStatus(kpi);
+  const pageLabel = (n: number) => pages.find((p) => p.number === n)?.label ?? `Page ${n}`;
+
+  if (draft) {
+    return (
+      <form
+        className="space-y-2"
+        onSubmit={(e) => {
+          e.preventDefault();
+          if (draft.quote.trim()) onSave(draft.page, draft.quote);
+        }}
+      >
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <span className="font-medium text-ink">Edit citation</span>
+          <label className="flex items-center gap-1.5">
+            <span>Page</span>
+            <select
+              id="citation-page"
+              value={draft.page}
+              onChange={(e) => onDraft({ ...draft, page: Number(e.target.value) })}
+              className="rounded border border-line bg-surface px-1.5 py-1 text-xs text-ink"
+            >
+              {pages.map((p) => (
+                <option key={p.number} value={p.number}>
+                  {p.label}
+                </option>
+              ))}
+            </select>
+          </label>
+        </div>
+        <textarea
+          id="citation-quote"
+          autoFocus
+          rows={3}
+          value={draft.quote}
+          onChange={(e) => onDraft({ ...draft, quote: e.target.value })}
+          onKeyDown={(e) => {
+            if (e.key === "Escape") onDraft(null);
+            if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) {
+              e.preventDefault();
+              if (draft.quote.trim()) onSave(draft.page, draft.quote);
+            }
+          }}
+          className="w-full resize-y rounded border border-line bg-surface px-2 py-1.5 font-mono text-xs text-ink"
+        />
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <span>Tip: select text on the page to fill this in. The text must appear on the chosen page.</span>
+          <div className="flex gap-1">
+            <Button type="button" variant="ghost" onClick={() => onDraft(null)}>
+              Cancel
+            </Button>
+            <Button type="submit" variant="primary" disabled={busy || !draft.quote.trim()}>
+              {busy ? "Saving…" : "Save citation"}
+            </Button>
+          </div>
+        </div>
+        {error && <div className="text-red-700">{error}</div>}
+      </form>
+    );
+  }
+
+  return (
+    <div className="space-y-2">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="font-medium text-ink">Cited · {pageLabel(kpi.source_page)}</span>
+          <span className={`rounded px-1.5 py-0.5 text-[11px] ${status.tone}`}>{status.label}</span>
+        </div>
+        <div className="flex gap-1">
+          {kpi.citation_edited_at && (
+            <Button variant="ghost" onClick={onRestore} disabled={busy} className="px-2 py-1 text-xs">
+              Restore model&apos;s citation
+            </Button>
+          )}
+          <Button
+            onClick={() => onDraft({ kpiId: kpi.id, page: kpi.source_page, quote: kpi.source_quote })}
+            className="px-2 py-1 text-xs"
+            title="c"
+          >
+            Edit citation
+          </Button>
+        </div>
+      </div>
+      <div className="break-words">“{kpi.source_quote}”</div>
+      {kpi.citation_edited_at && kpi.extracted_source_quote && (
+        <div className="break-words">
+          Model cited {pageLabel(kpi.extracted_source_page ?? kpi.source_page)}: “
+          {kpi.extracted_source_quote}”
+        </div>
+      )}
+      {error && <div className="text-red-700">{error}</div>}
+      {candidates && (
+        <div>
+          <div className="mb-1 font-medium text-ink">
+            {candidates.length
+              ? "Related text in this document (highlighted in blue)"
+              : "No related text found. Select the right text on the page to cite it."}
+          </div>
+          <ul className="space-y-1">
+            {candidates.map((c, i) => (
+              <li
+                key={`${c.page}:${c.start}`}
+                className={`flex items-start gap-2 rounded px-1.5 py-1 ${
+                  i === activeCandidate ? "bg-sky-100" : "hover:bg-sky-50"
+                }`}
+              >
+                <button
+                  type="button"
+                  onClick={() => onShowCandidate(i)}
+                  className="min-w-0 flex-1 text-left"
+                  title="Show on page"
+                >
+                  <span className="mr-1.5 text-muted">{c.label}</span>
+                  <span className="break-words font-mono text-ink">{c.text}</span>
+                  {c.has_value && (
+                    <span className="ml-1.5 whitespace-nowrap text-emerald-700">· contains the value</span>
+                  )}
+                </button>
+                <Button
+                  onClick={() => onSave(c.page, c.text)}
+                  disabled={busy}
+                  className="px-2 py-0.5 text-xs"
+                >
+                  Use
+                </Button>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </div>
   );
 }
 
@@ -102,14 +327,19 @@ function KpiRow({
     >
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
             <span className="font-medium">{METRIC_LABELS[kpi.metric] ?? kpi.metric}</span>
             {kpi.citation_verified ? (
-              <span title="Quote found on the cited page and contains the number" className="text-xs text-emerald-700">
+              <span title="Quote found on the cited page and contains the number" className="whitespace-nowrap text-xs text-emerald-700">
                 ✓ cited
               </span>
             ) : (
-              <span className="text-xs text-amber-700">⚠ unverified</span>
+              <span className="whitespace-nowrap text-xs text-amber-700">⚠ unverified</span>
+            )}
+            {kpi.citation_edited_at && (
+              <span title="Citation set by a reviewer" className="whitespace-nowrap text-xs text-sky-700">
+                ✎ citation edited
+              </span>
             )}
           </div>
           <div className="text-xs text-muted">
@@ -187,6 +417,11 @@ export function ReviewView() {
   // A page tab the reviewer clicked, remembered only while the same KPI stays selected.
   const [manualPage, setManualPage] = useState<{ kpi: number | null; page: number } | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
+  const [draft, setDraft] = useState<CitationDraft | null>(null);
+  const [citationBusy, setCitationBusy] = useState(false);
+  const [citationError, setCitationError] = useState<{ kpi: number; message: string } | null>(null);
+  const [activeCandidate, setActiveCandidate] = useState<{ kpi: number; index: number } | null>(null);
 
   // Sort: flagged/unverified pending first, then by period and taxonomy order.
   const ordered = useMemo(() => {
@@ -205,12 +440,44 @@ export function ReviewView() {
   const pageNum =
     manualPage && manualPage.kpi === selectedId ? manualPage.page : (selected?.source_page ?? 1);
   const setPageNum = (page: number) => setManualPage({ kpi: selectedId, page });
+  const openDraft = draft && draft.kpiId === selectedId ? draft : null;
+  const panelError = citationError && citationError.kpi === selectedId ? citationError.message : null;
+
+  // Related lines, fetched only for values whose citation didn't check out.
+  const needsCandidates = !!selected && !selected.citation_verified;
+  const candidates = useData(
+    () =>
+      needsCandidates && selectedId
+        ? api.citationCandidates(selectedId).then((items) => ({ kpi: selectedId, items }))
+        : Promise.resolve(null),
+    [selectedId, needsCandidates, selected?.source_quote],
+  );
+  const candidateItems =
+    needsCandidates && candidates.data && candidates.data.kpi === selectedId ? candidates.data.items : null;
+  const activeIdx = activeCandidate && activeCandidate.kpi === selectedId ? activeCandidate.index : null;
+
+  const highlights = useMemo<Highlight[]>(() => {
+    const out: Highlight[] = [];
+    if (selected?.quote_span && selected.source_page === pageNum) {
+      out.push({ start: selected.quote_span[0], end: selected.quote_span[1], kind: "quote" });
+    }
+    candidateItems?.forEach((c, i) => {
+      if (c.page === pageNum) out.push({ start: c.start, end: c.end, kind: "candidate", active: i === activeIdx });
+    });
+    return out;
+  }, [selected, pageNum, candidateItems, activeIdx]);
+
+  const setKpis = kpis.setData;
+  const replaceKpi = useCallback(
+    (updated: KPI) => setKpis((prev) => prev?.map((k) => (k.id === updated.id ? updated : k))),
+    [setKpis],
+  );
 
   const act = useCallback(
     async (kpi: KPI, action: "approve" | "reject" | "reset" | "edit", value?: number) => {
       try {
         const updated = await api.review(kpi.id, { action, value });
-        kpis.setData((prev) => prev?.map((k) => (k.id === updated.id ? updated : k)));
+        replaceKpi(updated);
         setError(null);
         doc.reload();
         if (action !== "reset") {
@@ -223,13 +490,48 @@ export function ReviewView() {
         setError(e instanceof Error ? e.message : String(e));
       }
     },
-    [kpis, doc, ordered],
+    [replaceKpi, doc, ordered],
   );
+
+  async function saveCitation(page: number, quote: string) {
+    if (!selected) return;
+    const kpiId = selected.id;
+    setCitationBusy(true);
+    try {
+      replaceKpi(await api.updateCitation(kpiId, { source_page: page, source_quote: quote }));
+      setDraft(null);
+      setCitationError(null);
+      setActiveCandidate(null);
+      setManualPage(null); // show the page the new citation is on
+      doc.reload();
+    } catch (e) {
+      setCitationError({ kpi: kpiId, message: e instanceof Error ? e.message : String(e) });
+    } finally {
+      setCitationBusy(false);
+    }
+  }
+
+  async function restoreCitation() {
+    if (!selected) return;
+    const kpiId = selected.id;
+    setCitationBusy(true);
+    try {
+      replaceKpi(await api.restoreCitation(kpiId));
+      setCitationError(null);
+      setManualPage(null);
+      doc.reload();
+    } catch (e) {
+      setCitationError({ kpi: kpiId, message: e instanceof Error ? e.message : String(e) });
+    } finally {
+      setCitationBusy(false);
+    }
+  }
 
   // Keyboard: j/k move, a approve, r reject, e edit, u undo.
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
-      if (editingId || (e.target as HTMLElement).closest("input,textarea,select")) return;
+      if (editingId || openDraft || (e.target as HTMLElement).closest("input,textarea,select")) return;
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
       const idx = ordered.findIndex((k) => k.id === selectedId);
       if (e.key === "j" || e.key === "ArrowDown") {
         e.preventDefault();
@@ -243,10 +545,14 @@ export function ReviewView() {
       else if (selected && e.key === "r" && selected.review_status === "pending") act(selected, "reject");
       else if (selected && e.key === "e" && selected.review_status === "pending") setEditingId(selected.id);
       else if (selected && e.key === "u" && selected.review_status !== "pending") act(selected, "reset");
+      else if (selected && e.key === "c") {
+        e.preventDefault();
+        setDraft({ kpiId: selected.id, page: selected.source_page, quote: selected.source_quote });
+      }
     }
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [ordered, selectedId, selected, editingId, act]);
+  }, [ordered, selectedId, selected, editingId, openDraft, act]);
 
   if (doc.error) return <ErrorNote message={doc.error} />;
   if (!doc.data) return <Spinner />;
@@ -283,10 +589,29 @@ export function ReviewView() {
             </div>
           )}
         </div>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           <a href={`/api/documents/${id}/file`} target="_blank" rel="noreferrer">
             <Button>Open original</Button>
           </a>
+          <Button
+            title="Re-run the citation checks on the stored quotes (no LLM call)"
+            disabled={d.status === "processing" || d.status === "queued"}
+            onClick={async () => {
+              try {
+                const r = await api.recheckCitations(id);
+                await kpis.reload();
+                doc.reload();
+                setError(null);
+                setNotice(
+                  `Re-checked ${r.checked} citations: ${r.verified} verified, ${r.changed} updated.`,
+                );
+              } catch (e) {
+                setError(e instanceof Error ? e.message : String(e));
+              }
+            }}
+          >
+            Re-check citations
+          </Button>
           <Button
             onClick={async () => {
               await api.reextract(id);
@@ -302,6 +627,14 @@ export function ReviewView() {
         </div>
       </div>
       <ErrorNote message={error || (d.status === "failed" ? d.error : null)} />
+      {notice && !error && (
+        <div className="mb-4 flex items-center justify-between gap-3 rounded-md border border-line bg-surface px-3 py-2 text-sm text-muted">
+          {notice}
+          <button onClick={() => setNotice(null)} className="text-xs hover:text-ink">
+            Dismiss
+          </button>
+        </div>
+      )}
 
       {d.status === "queued" || d.status === "processing" ? (
         <Card>
@@ -332,15 +665,41 @@ export function ReviewView() {
               {page ? (
                 <PageText
                   page={page}
-                  quote={selected && selected.source_page === page.number ? selected.source_quote : null}
+                  highlights={highlights}
+                  onSelectText={(text) => {
+                    if (!selected) return;
+                    setCitationError(null);
+                    setDraft({ kpiId: selected.id, page: page.number, quote: text });
+                  }}
                 />
               ) : (
                 <Spinner />
               )}
             </div>
             {selected && (
-              <div className="border-t border-line bg-slate-50 px-4 py-2 text-xs text-muted">
-                <span className="font-medium text-ink">Cited:</span> “{selected.source_quote}”
+              <div className="max-h-[45%] overflow-auto border-t border-line bg-slate-50 px-4 py-3 text-xs text-muted">
+                <CitationPanel
+                  kpi={selected}
+                  pages={pages.data ?? []}
+                  draft={openDraft}
+                  candidates={candidateItems}
+                  activeCandidate={activeIdx}
+                  busy={citationBusy}
+                  error={panelError}
+                  onDraft={(next) => {
+                    setDraft(next);
+                    setCitationError(null);
+                    if (next && next.page !== pageNum) setPageNum(next.page);
+                  }}
+                  onSave={saveCitation}
+                  onRestore={restoreCitation}
+                  onShowCandidate={(i) => {
+                    const c = candidateItems?.[i];
+                    if (!c) return;
+                    setActiveCandidate({ kpi: selected.id, index: i });
+                    setPageNum(c.page);
+                  }}
+                />
               </div>
             )}
           </Card>
@@ -355,7 +714,7 @@ export function ReviewView() {
               </div>
               <div className="mt-1 text-[11px] text-muted">
                 <kbd>j</kbd>/<kbd>k</kbd> move · <kbd>a</kbd> approve · <kbd>r</kbd> reject ·{" "}
-                <kbd>e</kbd> edit · <kbd>u</kbd> undo
+                <kbd>e</kbd> edit · <kbd>u</kbd> undo · <kbd>c</kbd> citation · select page text to cite it
               </div>
             </div>
             <div className="flex-1 divide-y divide-line overflow-auto">

@@ -30,9 +30,11 @@ PDF / Excel ──► FastAPI ──► S3 ──► Redis queue ──► arq w
   constrained to the JSON schema of a Pydantic model and validated by Pydantic on the way in. The worker runs asynchronously behind Redis (arq), with retry and backoff
   on rate limits and 5xx errors.
 - **Cites and verifies every value.** The model must return the page number and a verbatim
-  quote. Ledgerline then confirms that the quote exists in the document (fuzzy match), moves
-  the citation to the right page if the model cited the wrong one, and checks that the
-  number actually appears in the quote. Values that fail any check are flagged:
+  quote. Ledgerline then confirms that the quote exists in the document, moves the citation
+  to the right page if the model cited the wrong one, and checks that the number actually
+  appears in the quote. Matching tolerates whitespace, dash variants, small OCR-style
+  differences and PDF tables whose row labels wrap around the numbers (the quote's words
+  must sit together on the page, in any order). Values that fail any check are flagged:
 
   | Flag | Meaning |
   |---|---|
@@ -46,7 +48,11 @@ PDF / Excel ──► FastAPI ──► S3 ──► Redis queue ──► arq w
 - **Human review UI.** The source page sits next to the extracted values, with the cited
   quote highlighted. Flagged values sort to the top. Approve, reject or edit each value
   (keyboard: `j`/`k`, `a`, `r`, `e`, `u`), or bulk-approve the clean, verified ones.
-  Re-extraction never overwrites a human decision.
+- **Fix citations by hand.** Select text on the page to make it the citation, or edit the
+  quote and page directly (`c`). When a quote can't be found, lines related to the value
+  (same number, same label) are highlighted on the page and offered as one-click citations.
+  The model's original citation is kept and can be restored. Re-extraction never overwrites
+  a human decision or a citation a reviewer set.
 - **Cross-company dashboard.** It shows the latest *reviewed* value of each KPI per company,
   trend charts across the portfolio, a metric-by-period matrix per company, and a CSV
   export with source citations.
@@ -165,6 +171,10 @@ Interactive docs at `http://localhost:8000/docs`. Main routes:
 | `PATCH` | `/api/kpis/{id}` | `approve`, `reject`, `edit` (with `value`) or `reset` |
 | `POST` | `/api/documents/{id}/approve-verified` | approve all unflagged, citation-verified values |
 | `POST` | `/api/documents/{id}/reextract` | re-run extraction (keeps reviewed values) |
+| `PUT` | `/api/kpis/{id}/citation` | set the citation (`source_page`, `source_quote`); the text must be on that page |
+| `DELETE` | `/api/kpis/{id}/citation` | restore the model's citation |
+| `GET` | `/api/kpis/{id}/citation-candidates` | lines related to a value, for suggestions |
+| `POST` | `/api/documents/{id}/recheck-citations` | re-run citation checks on stored quotes (no LLM call) |
 | `GET` | `/api/dashboard` | latest reviewed value per company per metric |
 | `GET` | `/api/kpis/series?metric=revenue` | cross-company time series |
 | `GET` | `/api/companies/{id}/export.csv` | reviewed KPIs with source citations |
