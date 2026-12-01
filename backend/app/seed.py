@@ -59,7 +59,10 @@ async def seed(approve: bool) -> None:
             db.commit()
             queued.append(doc.id)
     for doc_id in queued:
-        await enqueue_extraction(doc_id)
+        try:
+            await enqueue_extraction(doc_id)
+        except Exception as e:  # noqa: BLE001 - inline mode: one busy API call shouldn't stop the seed
+            print(f"document {doc_id}: {type(e).__name__}: {e} (use Re-extract in the UI)")
     print(f"queued {len(queued)} documents")
 
     if approve:
