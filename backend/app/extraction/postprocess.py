@@ -302,8 +302,6 @@ def normalize(kpis: list[ExtractedKPI], pages: list[ParsedPage]) -> list[Normali
             flags.append(CITATION_NOT_FOUND)
         if corrected:
             flags.append(PAGE_CORRECTED)
-        if not value_in_quote(k.value, k.source_quote):
-            flags.append(VALUE_NOT_IN_QUOTE)
 
         if expected_unit == Unit.CURRENCY:
             value = k.value * SCALE[k.scale]
@@ -313,6 +311,11 @@ def normalize(kpis: list[ExtractedKPI], pages: list[ParsedPage]) -> list[Normali
             value = k.value
             if expected_unit == Unit.PERCENT and not -100 <= value <= 100:
                 flags.append(PERCENT_RANGE)
+        # Check the amount we will store, not the model's split of it into value and scale:
+        # a model may restate "1,356,716" in a $000s table as 1356.716 millions. Either way
+        # the quote must print that amount in units, thousands, millions or billions.
+        if not value_in_quote_scaled(value, expected_unit.value, k.source_quote):
+            flags.append(VALUE_NOT_IN_QUOTE)
         out.append(
             NormalizedKPI(
                 metric=k.metric,

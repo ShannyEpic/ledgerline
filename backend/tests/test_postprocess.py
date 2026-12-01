@@ -49,6 +49,41 @@ def test_value_must_appear_in_quote():
     assert VALUE_NOT_IN_QUOTE in k.flags and not k.citation_verified
 
 
+def test_model_restating_the_scale_is_not_a_false_alarm():
+    """A $000s table prints 12,450. The model may say 12450 thousands, 12.45 millions, or the
+    full 12,450,000: all are the same amount, and the quote does print it."""
+    for value, scale in [(12450, "thousands"), (12.45, "millions"), (12_450_000, "units"),
+                         (0.01245, "billions")]:
+        [k] = normalize([kpi(value=value, scale=scale)], PAGES)
+        assert k.value == 12_450_000, (value, scale)
+        assert VALUE_NOT_IN_QUOTE not in k.flags and k.citation_verified, (value, scale)
+
+
+def test_restated_scale_with_negative_and_decimals():
+    pages = [ParsedPage(1, "Page 1", "Net income (loss) $ (70,807) $ 12,752")]
+    [k] = normalize([kpi(metric="net_income", value=-70.807, scale="millions", source_page=1,
+                         source_quote="Net income (loss) $ (70,807) $ 12,752")], pages)
+    assert k.value == -70_807_000 and k.citation_verified and k.flags == []
+
+
+def test_wrong_amount_is_still_flagged_at_any_scale():
+    for value, scale in [(13450, "thousands"), (13.45, "millions"), (13_450_000, "units")]:
+        [k] = normalize([kpi(value=value, scale=scale)], PAGES)
+        assert VALUE_NOT_IN_QUOTE in k.flags and not k.citation_verified, (value, scale)
+
+
+def test_percent_and_count_are_not_rescaled():
+    pages = [ParsedPage(1, "Page 1", "Gross margin % 45.0% 42.9%\nHeadcount 1,250")]
+    [pct] = normalize([kpi(metric="gross_margin_pct", value=45.0, scale="units", unit="percent",
+                           currency=None, source_page=1,
+                           source_quote="Gross margin % 45.0% 42.9%")], pages)
+    assert pct.citation_verified and pct.flags == []
+    [bad] = normalize([kpi(metric="gross_margin_pct", value=0.45, scale="units", unit="percent",
+                           currency=None, source_page=1,
+                           source_quote="Gross margin % 45.0% 42.9%")], pages)
+    assert VALUE_NOT_IN_QUOTE in bad.flags
+
+
 def test_parenthesised_negative():
     assert value_in_quote(-1204, "Net income (loss) (1,204) 300")
     [k] = normalize([kpi(metric="net_income", value=-1204,
