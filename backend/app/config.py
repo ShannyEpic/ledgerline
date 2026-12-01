@@ -20,8 +20,14 @@ class Settings(BaseSettings):
     s3_endpoint_url: str | None = None  # set for S3Mock / LocalStack
     aws_region: str = "us-east-1"
 
-    # "anthropic" calls Claude; "heuristic" is a regex baseline that needs no API key.
-    extractor: Literal["anthropic", "heuristic"] = "anthropic"
+    # "gemini" calls Google Gemini (free AI Studio key), "anthropic" calls Claude,
+    # "heuristic" is a regex baseline that needs no API key.
+    extractor: Literal["gemini", "anthropic", "heuristic"] = "gemini"
+
+    gemini_api_key: str | None = None  # GEMINI_API_KEY, from aistudio.google.com
+    gemini_model: str = "gemini-3.1-flash-lite"  # works on the free tier
+    gemini_max_tokens: int = 32768  # thinking tokens count against this too
+
     llm_model: str = "claude-opus-5-5"
     llm_effort: Literal["low", "medium", "high", "xhigh", "max"] = "medium"
     llm_max_tokens: int = 16000

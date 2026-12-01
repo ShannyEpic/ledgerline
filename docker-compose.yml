@@ -1,6 +1,6 @@
 # Full stack: Postgres, Redis, S3Mock (local S3 API), API, extraction worker, web UI.
 # In production, point S3_ENDPOINT_URL at nothing (real AWS S3) and use real credentials.
-#   cp .env.example .env   # add ANTHROPIC_API_KEY, or set EXTRACTOR=heuristic
+#   cp .env.example .env   # add GEMINI_API_KEY (free), or set EXTRACTOR=heuristic
 #   docker compose up --build
 #   open http://localhost:3000
 
@@ -14,8 +14,10 @@ x-backend-env: &backend-env
   AWS_ACCESS_KEY_ID: local          # S3Mock accepts any credentials
   AWS_SECRET_ACCESS_KEY: local
   AWS_REGION: us-east-1
+  EXTRACTOR: ${EXTRACTOR:-gemini}
+  GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+  GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.1-flash-lite}
   ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
-  EXTRACTOR: ${EXTRACTOR:-anthropic}
   LLM_MODEL: ${LLM_MODEL:-claude-opus-5-5}
   LLM_EFFORT: ${LLM_EFFORT:-medium}
 

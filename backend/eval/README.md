@@ -30,7 +30,7 @@ miss and every extra field, so you can see where the extractor goes wrong.
    ```
    Values are normalized: full currency units, percentages in points, counts as integers.
 3. Set `"verified": true`. Unverified labels are skipped.
-4. `python -m eval.run --extractor anthropic --data eval/data/private`
+4. `python -m eval.run --extractor gemini --data eval/data/private`
 
 Label from the document, not from the model's output. Starting from the model's answers
 anchors the labels to the model and inflates the score.

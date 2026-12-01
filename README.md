@@ -11,7 +11,7 @@ from, and puts a person in the loop before anything reaches the portfolio dashbo
 ```
 PDF / Excel ──► FastAPI ──► S3 ──► Redis queue ──► arq worker
                                                     │ parse pages / sheets
-                                                    │ Claude (structured output, Pydantic schema)
+                                                    │ Gemini or Claude (JSON schema, Pydantic-validated)
                                                     │ verify citations, normalize scale, sanity checks
                                                     ▼
                     Next.js review UI ◄── PostgreSQL (KPIs + page-level citations)
@@ -25,9 +25,9 @@ PDF / Excel ──► FastAPI ──► S3 ──► Redis queue ──► arq w
 - **Ingests PDFs and Excel workbooks.** Each PDF page or spreadsheet sheet becomes a numbered
   "page" of text. That page is the unit of citation.
 - **Extracts onto a fixed KPI taxonomy** (revenue, gross profit and margin, EBITDA and margin,
-  net income, operating cash flow, capex, cash, debt, ARR, headcount, customers) with Claude.
-  The output is constrained to a Pydantic schema through structured outputs and re-validated
-  on the way in. The worker runs asynchronously behind Redis (arq), with retry and backoff
+  net income, operating cash flow, capex, cash, debt, ARR, headcount, customers) with an LLM:
+  Google Gemini by default (works with a free AI Studio key) or Anthropic Claude. Output is
+  constrained to the JSON schema of a Pydantic model and validated by Pydantic on the way in. The worker runs asynchronously behind Redis (arq), with retry and backoff
   on rate limits and 5xx errors.
 - **Cites and verifies every value.** The model must return the page number and a verbatim
   quote. Ledgerline then confirms that the quote exists in the document (fuzzy match), moves
@@ -61,14 +61,14 @@ PDF / Excel ──► FastAPI ──► S3 ──► Redis queue ──► arq w
 | API | FastAPI, SQLAlchemy 2, Alembic, Pydantic 2 |
 | Workers | arq on Redis |
 | Storage | PostgreSQL, S3 (S3Mock locally) |
-| LLM | Claude via the Anthropic SDK: structured outputs, prompt caching, server-side refusal fallback |
+| LLM | Gemini via `google-genai` (default, free tier) or Claude via the Anthropic SDK; both schema-constrained |
 | Parsing | pdfplumber, openpyxl |
 | Infra | Docker Compose, GitHub Actions (lint, tests on Postgres, full-stack smoke test) |
 
 ## Quickstart
 
 ```bash
-cp .env.example .env          # add ANTHROPIC_API_KEY (or set EXTRACTOR=heuristic)
+cp .env.example .env          # add GEMINI_API_KEY (free at aistudio.google.com) or set EXTRACTOR=heuristic
 docker compose up --build
 open http://localhost:3000
 ```
@@ -88,7 +88,7 @@ Then open **Review queue**, check the extracted values, and watch them appear on
 cd backend
 python -m venv .venv && .venv/bin/pip install -e ".[dev]"
 export DATABASE_URL=sqlite:///./ledgerline.db STORAGE_BACKEND=local QUEUE_BACKEND=inline
-export ANTHROPIC_API_KEY=...          # or EXTRACTOR=heuristic
+export GEMINI_API_KEY=...             # or EXTRACTOR=heuristic
 .venv/bin/alembic upgrade head
 .venv/bin/python -m app.seed
 .venv/bin/uvicorn app.main:app --reload
@@ -108,9 +108,10 @@ against precision.
 
 ```bash
 cd backend
-python -m eval.run --extractor heuristic                         # regex baseline
-python -m eval.run --extractor anthropic                         # Claude
-python -m eval.run --extractor anthropic --data eval/data/private  # your hand-labeled reports
+python -m eval.run --extractor heuristic                       # regex baseline
+python -m eval.run --extractor gemini                          # Gemini
+python -m eval.run --extractor anthropic                       # Claude
+python -m eval.run --extractor gemini --data eval/data/private # your hand-labeled reports
 ```
 
 The repo ships a **synthetic** set of 18 reports (6 companies × board-pack PDF, monthly KPI
@@ -122,7 +123,8 @@ inside prose, and percentages stored as fractions in Excel.
 | Extractor | Field accuracy | Precision | Notes |
 |---|---|---|---|
 | Regex baseline (`heuristic`) | 21.1% | 100% | finds only current-period table rows |
-| Claude (`anthropic`) | run `python -m eval.run --extractor anthropic` | | writes `eval/results/*.md` |
+| Gemini (`gemini-3.1-flash-lite`) | 94.3% (394/418) | 100% | 100% of citations verified; misses were prior-year columns in 3 board packs |
+| Claude (`anthropic`) | not run yet | | `python -m eval.run --extractor anthropic` |
 
 Synthetic fixtures are for development and CI. They are not a substitute for real reports.
 To measure accuracy on real documents, label them independently with
@@ -140,7 +142,7 @@ backend/
     extraction/
       schema.py             Pydantic output contract (also the structured-output schema)
       prompt.py             system prompt built from the KPI taxonomy
-      providers.py          Claude extractor + regex baseline
+      providers.py          Gemini and Claude extractors + regex baseline
       postprocess.py        citation verification, scale normalization, sanity flags
     pipeline.py             storage -> parse -> extract -> verify -> persist
     worker.py, queue.py     arq worker and enqueueing

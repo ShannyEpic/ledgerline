@@ -1,7 +1,8 @@
 """Field-level accuracy eval.
 
     python -m eval.run --data eval/data/synthetic --extractor heuristic
-    python -m eval.run --data eval/data/labeled  --extractor anthropic
+    python -m eval.run --data eval/data/synthetic --extractor gemini
+    python -m eval.run --data eval/data/private   --extractor gemini
 
 A "field" is one (metric, period_end) pair in a label file. Scoring:
 
@@ -26,9 +27,22 @@ from pathlib import Path
 
 from app.config import get_settings
 from app.extraction.postprocess import NormalizedKPI, normalize
-from app.extraction.providers import get_extractor
+from app.extraction.providers import TransientExtractionError, get_extractor
 from app.kpis import METRICS, Metric, Unit
 from app.parsing import detect_content_type, parse_document
+
+MAX_TRIES = 5
+
+
+async def extract_with_retry(extractor, pages, filename):
+    """Same backoff as the worker: free-tier APIs return 429/503 under load."""
+    for attempt in range(1, MAX_TRIES + 1):
+        try:
+            return await extractor.extract(pages, filename)
+        except TransientExtractionError:
+            if attempt == MAX_TRIES:
+                raise
+            await asyncio.sleep(min(60, 5 * 2**attempt))
 
 
 @dataclass
@@ -88,7 +102,7 @@ async def eval_doc(extractor, doc_path: Path, label: dict, sem: asyncio.Semaphor
         data = doc_path.read_bytes()
         try:
             pages = parse_document(data, detect_content_type(doc_path.name, data))
-            out = await extractor.extract(pages, doc_path.name)
+            out = await extract_with_retry(extractor, pages, doc_path.name)
             preds = normalize(out.result.kpis, pages)
         except Exception as e:  # noqa: BLE001 - an eval should report, not crash
             return DocResult(doc_path.name, label.get("layout", "?"), len(label["kpis"]), 0, 0,
@@ -172,7 +186,7 @@ async def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
     ap.add_argument("--data", default="eval/data/synthetic",
                     help="directory containing docs/ and labels/")
-    ap.add_argument("--extractor", choices=["anthropic", "heuristic"], default=None)
+    ap.add_argument("--extractor", choices=["gemini", "anthropic", "heuristic"], default=None)
     ap.add_argument("--concurrency", type=int, default=4)
     ap.add_argument("--out", default="eval/results")
     ap.add_argument("--limit", type=int, default=None)
@@ -201,7 +215,8 @@ async def main() -> None:
     summary = summarize(results)
     meta = {
         "extractor": extractor.name,
-        "model": settings.llm_model if extractor.name == "anthropic" else None,
+        "model": {"anthropic": settings.llm_model,
+                  "gemini": settings.gemini_model}.get(extractor.name),
         "prompt_version": PROMPT_VERSION,
         "data": str(data),
         "run_at": datetime.now(UTC).strftime("%Y-%m-%d %H:%M UTC"),

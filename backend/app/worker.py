@@ -1,7 +1,8 @@
 """arq worker: `arq app.worker.WorkerSettings`.
 
-Runs extraction jobs pulled from Redis. Transient failures (rate limits, network, 5xx)
-raise `Retry` with backoff; permanent failures are recorded on the document by the pipeline.
+Runs extraction jobs pulled from Redis. Transient failures (rate limits, network, 5xx,
+from either LLM provider) raise `Retry` with backoff; permanent failures are recorded on the
+document by the pipeline.
 """
 
 import logging
@@ -12,6 +13,7 @@ from arq.connections import RedisSettings
 
 from app.config import get_settings
 from app.db import SessionLocal
+from app.extraction.providers import TransientExtractionError
 from app.models import Document, DocumentStatus
 from app.pipeline import process_document
 
@@ -26,8 +28,8 @@ async def extract_document(ctx: dict, document_id: int) -> str:
         try:
             doc = await process_document(db, document_id)
             return doc.status
-        except (anthropic.RateLimitError, anthropic.APIConnectionError,
-                anthropic.InternalServerError) as e:
+        except (TransientExtractionError, anthropic.RateLimitError,
+                anthropic.APIConnectionError, anthropic.InternalServerError) as e:
             tries = ctx.get("job_try", 1)
             if tries >= MAX_TRIES:
                 doc = db.get(Document, document_id)

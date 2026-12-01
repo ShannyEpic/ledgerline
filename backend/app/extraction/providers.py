@@ -1,4 +1,5 @@
-"""Extractors: Claude (structured outputs) and a regex baseline that needs no API key."""
+"""Extractors: Gemini and Claude (both with schema-constrained JSON output) and a regex
+baseline that needs no API key."""
 
 import calendar
 import logging
@@ -16,7 +17,11 @@ log = logging.getLogger(__name__)
 
 
 class ExtractionError(RuntimeError):
-    pass
+    """Permanent failure: retrying won't help. The document is marked failed."""
+
+
+class TransientExtractionError(RuntimeError):
+    """Rate limit, network or 5xx: the worker retries the job with backoff."""
 
 
 class Extractor(Protocol):
@@ -78,6 +83,74 @@ class AnthropicExtractor:
             model=response.model,
             input_tokens=response.usage.input_tokens,
             output_tokens=response.usage.output_tokens,
+        )
+
+
+class GeminiExtractor:
+    """Google Gemini via the google-genai SDK.
+
+    The response is constrained to the JSON schema of `ExtractionResult` and then
+    validated by Pydantic, the same contract the Claude extractor uses.
+    """
+
+    name = "gemini"
+
+    def __init__(self, settings: Settings):
+        from google import genai
+
+        if not settings.gemini_api_key:
+            raise ExtractionError("GEMINI_API_KEY is not set")
+        self.settings = settings
+        self.client = genai.Client(api_key=settings.gemini_api_key)
+
+    async def extract(self, pages: list[ParsedPage], filename: str) -> ExtractionOutput:
+        import httpx
+        from google.genai import errors, types
+
+        try:
+            response = await self.client.aio.models.generate_content(
+                model=self.settings.gemini_model,
+                contents=render_document(pages, filename),
+                config=types.GenerateContentConfig(
+                    system_instruction=SYSTEM_PROMPT,
+                    response_mime_type="application/json",
+                    response_json_schema=ExtractionResult.model_json_schema(),
+                    max_output_tokens=self.settings.gemini_max_tokens,
+                ),
+            )
+        except errors.APIError as e:
+            if e.code == 429 or e.code >= 500:
+                raise TransientExtractionError(f"Gemini API error {e.code}: {e.message}") from e
+            if e.code in (401, 403):
+                raise ExtractionError("GEMINI_API_KEY is missing or invalid") from e
+            raise ExtractionError(f"Gemini API error {e.code}: {e.message}") from e
+        except httpx.TransportError as e:
+            raise TransientExtractionError(f"Gemini connection error: {e}") from e
+
+        if response.prompt_feedback and response.prompt_feedback.block_reason:
+            raise ExtractionError(
+                f"Gemini blocked the document: {response.prompt_feedback.block_reason}")
+        candidate = (response.candidates or [None])[0]
+        reason = candidate.finish_reason if candidate else None
+        if reason == types.FinishReason.MAX_TOKENS:
+            raise ExtractionError(
+                "Output hit max tokens; raise GEMINI_MAX_TOKENS for long reports")
+        if reason not in (None, types.FinishReason.STOP):
+            raise ExtractionError(f"Gemini stopped early: {reason}")
+        try:
+            result = ExtractionResult.model_validate_json(response.text or "")
+        except ValueError as e:
+            raise ExtractionError(f"Gemini returned output that failed validation: {e}") from e
+
+        usage = response.usage_metadata
+        log.info("extracted %s KPIs with %s", len(result.kpis), self.settings.gemini_model)
+        return ExtractionOutput(
+            result=result,
+            extractor=self.name,
+            model=response.model_version or self.settings.gemini_model,
+            input_tokens=usage.prompt_token_count if usage else None,
+            output_tokens=((usage.candidates_token_count or 0)
+                           + (usage.thoughts_token_count or 0)) if usage else None,
         )
 
 
@@ -185,6 +258,8 @@ class HeuristicExtractor:
 
 def get_extractor(settings: Settings, name: str | None = None) -> Extractor:
     name = name or settings.extractor
+    if name == "gemini":
+        return GeminiExtractor(settings)
     if name == "anthropic":
         return AnthropicExtractor(settings)
     if name == "heuristic":
