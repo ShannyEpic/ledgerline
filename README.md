@@ -60,7 +60,7 @@ PDF / Excel ──► FastAPI ──► S3 ──► Redis queue ──► arq w
 | Frontend | Next.js 16 (App Router), TypeScript, Tailwind CSS 4, Recharts |
 | API | FastAPI, SQLAlchemy 2, Alembic, Pydantic 2 |
 | Workers | arq on Redis |
-| Storage | PostgreSQL, S3 (MinIO locally) |
+| Storage | PostgreSQL, S3 (S3Mock locally) |
 | LLM | Claude via the Anthropic SDK: structured outputs, prompt caching, server-side refusal fallback |
 | Parsing | pdfplumber, openpyxl |
 | Infra | Docker Compose, GitHub Actions (lint, tests on Postgres, full-stack smoke test) |
@@ -148,7 +148,7 @@ backend/
   eval/                     sample generator, eval runner, labeling helper
   tests/                    pytest: parsing, verification, API flow, pipeline, extractor contract
 frontend/src/app/           dashboard, companies, documents, review queue, review UI
-docker-compose.yml          postgres, redis, minio, api, worker, web
+docker-compose.yml          postgres, redis, s3 (S3Mock), api, worker, web
 ```
 
 ## API

@@ -17,7 +17,7 @@ class Settings(BaseSettings):
     storage_backend: Literal["s3", "local"] = "s3"
     local_storage_dir: str = "./.storage"
     s3_bucket: str = "ledgerline-documents"
-    s3_endpoint_url: str | None = None  # set for MinIO / LocalStack
+    s3_endpoint_url: str | None = None  # set for S3Mock / LocalStack
     aws_region: str = "us-east-1"
 
     # "anthropic" calls Claude; "heuristic" is a regex baseline that needs no API key.

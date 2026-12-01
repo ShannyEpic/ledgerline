@@ -60,7 +60,7 @@ jobs:
       - run: npm run build
 
   stack:
-    # Boots the whole docker compose stack (Postgres, Redis, MinIO, API, arq worker, web)
+    # Boots the whole docker compose stack (Postgres, Redis, S3Mock, API, arq worker, web)
     # and pushes a real report through upload -> Redis queue -> worker -> review.
     runs-on: ubuntu-latest
     needs: [backend, frontend]

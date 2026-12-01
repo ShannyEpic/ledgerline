@@ -16,7 +16,14 @@ CID=$(curl -sf -X POST "$BASE/api/companies" -H 'Content-Type: application/json'
   -d "{\"name\": \"$NAME\", \"sector\": \"Test\"}" | json 'd["id"]')
 echo "company $CID"
 
-DID=$(curl -sf -X POST "$BASE/api/documents" -F "company_id=$CID" -F "file=@$DOC" | json 'd["id"]')
+# Retry briefly: the S3 container may still be starting when the stack reports ready.
+DID=""
+for _ in $(seq 15); do
+  DID=$(curl -sf -X POST "$BASE/api/documents" -F "company_id=$CID" -F "file=@$DOC" \
+    | json 'd["id"]' 2>/dev/null) && break
+  sleep 2
+done
+[[ -n "$DID" ]] || { echo "upload failed"; exit 1; }
 echo "document $DID uploaded; waiting for worker"
 
 for _ in $(seq 60); do

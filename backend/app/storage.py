@@ -1,4 +1,4 @@
-"""Blob storage for uploaded reports: S3 (or MinIO) in production, local disk for tests/dev."""
+"""Blob storage for uploaded reports: S3 in production, local disk for tests/dev."""
 
 from pathlib import Path
 from typing import Protocol
@@ -36,7 +36,7 @@ class S3Storage:
         from botocore.config import Config
 
         self.bucket = settings.s3_bucket
-        # MinIO / LocalStack need path-style URLs (http://minio:9000/bucket/key).
+        # Local S3 stand-ins (S3Mock, LocalStack) need path-style URLs (http://s3:9090/bucket/key).
         config = Config(s3={"addressing_style": "path"}) if settings.s3_endpoint_url else None
         self.client = boto3.client(
             "s3", endpoint_url=settings.s3_endpoint_url, region_name=settings.aws_region,
