@@ -47,3 +47,6 @@ class WorkerSettings:
     max_jobs = 4
     max_tries = MAX_TRIES
     job_timeout = 600
+    # Don't remember finished jobs: a stored result blocks re-queueing the same job id,
+    # and this app's job ids (extract:{document_id}) are meant to be reused.
+    keep_result = 0

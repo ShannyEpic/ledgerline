@@ -92,3 +92,17 @@ def test_excel_upload(client, samples):
     pages = client.get(f"/api/documents/{doc['id']}/pages").json()
     assert pages[0]["label"].startswith("Sheet:")
     assert client.get(f"/api/documents/{doc['id']}/file").content[:2] == b"PK"
+
+
+def test_reextract_after_full_review_stays_reviewed(client, samples):
+    c = _company(client)
+    pdf = next((samples / "docs").glob("ferro-analytics*board_pack.pdf"))
+    doc_id = _upload(client, c["id"], pdf).json()["id"]
+    assert client.get(f"/api/documents/{doc_id}").json()["status"] == "needs_review"
+    for k in client.get(f"/api/documents/{doc_id}/kpis").json():
+        client.patch(f"/api/kpis/{k['id']}", json={"action": "approve"})
+    assert client.get(f"/api/documents/{doc_id}").json()["status"] == "reviewed"
+
+    client.post(f"/api/documents/{doc_id}/reextract")
+    doc = client.get(f"/api/documents/{doc_id}").json()
+    assert doc["status"] == "reviewed" and doc["pending_count"] == 0

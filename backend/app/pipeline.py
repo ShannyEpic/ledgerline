@@ -2,7 +2,7 @@
 
 import logging
 
-from sqlalchemy import delete
+from sqlalchemy import delete, func, select
 from sqlalchemy.orm import Session
 
 from app.config import get_settings
@@ -113,7 +113,13 @@ async def process_document(db: Session, document_id: int, extractor: Extractor |
     run.output_tokens = output.output_tokens
     run.raw_output = output.result.model_dump()
     run.finished_at = utcnow()
-    doc.status = DocumentStatus.NEEDS_REVIEW
+    db.flush()
+    # A re-extraction that adds nothing new for a person to decide leaves the document reviewed.
+    pending = db.scalar(select(func.count()).where(
+        KPIValue.document_id == doc.id, KPIValue.review_status == ReviewStatus.PENDING))
+    has_values = db.scalar(select(func.count()).where(KPIValue.document_id == doc.id))
+    doc.status = (DocumentStatus.REVIEWED if has_values and not pending
+                  else DocumentStatus.NEEDS_REVIEW)
     db.commit()
     log.info("document %s: %d KPIs extracted by %s", doc.id, len(normalized), extractor.name)
     return doc
