@@ -1,0 +1,69 @@
+{
+  "document": "summit-packaging-co_q2_2025_lender_letter.pdf",
+  "company": "Summit Packaging Co.",
+  "layout": "lender_letter",
+  "source": "synthetic",
+  "verified": true,
+  "kpis": [
+    {
+      "metric": "revenue",
+      "period_end": "2025-06-30",
+      "value": 23170000.0
+    },
+    {
+      "metric": "gross_profit",
+      "period_end": "2025-06-30",
+      "value": 8810000.0
+    },
+    {
+      "metric": "gross_margin_pct",
+      "period_end": "2025-06-30",
+      "value": 38.0
+    },
+    {
+      "metric": "ebitda",
+      "period_end": "2025-06-30",
+      "value": 6030000.0
+    },
+    {
+      "metric": "ebitda_margin_pct",
+      "period_end": "2025-06-30",
+      "value": 26.0
+    },
+    {
+      "metric": "net_income",
+      "period_end": "2025-06-30",
+      "value": -380000.0
+    },
+    {
+      "metric": "operating_cash_flow",
+      "period_end": "2025-06-30",
+      "value": 5000000.0
+    },
+    {
+      "metric": "capex",
+      "period_end": "2025-06-30",
+      "value": 910000.0
+    },
+    {
+      "metric": "cash_balance",
+      "period_end": "2025-06-30",
+      "value": 21930000.0
+    },
+    {
+      "metric": "total_debt",
+      "period_end": "2025-06-30",
+      "value": 143930000.0
+    },
+    {
+      "metric": "headcount",
+      "period_end": "2025-06-30",
+      "value": 250
+    },
+    {
+      "metric": "customer_count",
+      "period_end": "2025-06-30",
+      "value": 2094
+    }
+  ]
+}

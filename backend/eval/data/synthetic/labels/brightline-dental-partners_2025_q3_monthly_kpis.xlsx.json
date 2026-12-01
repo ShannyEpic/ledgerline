@@ -1,0 +1,189 @@
+{
+  "document": "brightline-dental-partners_2025_q3_monthly_kpis.xlsx",
+  "company": "Brightline Dental Partners",
+  "layout": "kpi_workbook",
+  "source": "synthetic",
+  "verified": true,
+  "kpis": [
+    {
+      "metric": "revenue",
+      "period_end": "2025-07-31",
+      "value": 4642000.0
+    },
+    {
+      "metric": "gross_profit",
+      "period_end": "2025-07-31",
+      "value": 1535000.0
+    },
+    {
+      "metric": "gross_margin_pct",
+      "period_end": "2025-07-31",
+      "value": 33.1
+    },
+    {
+      "metric": "ebitda",
+      "period_end": "2025-07-31",
+      "value": 1250000.0
+    },
+    {
+      "metric": "ebitda_margin_pct",
+      "period_end": "2025-07-31",
+      "value": 26.9
+    },
+    {
+      "metric": "net_income",
+      "period_end": "2025-07-31",
+      "value": 127000.0
+    },
+    {
+      "metric": "operating_cash_flow",
+      "period_end": "2025-07-31",
+      "value": 842000.0
+    },
+    {
+      "metric": "capex",
+      "period_end": "2025-07-31",
+      "value": 172000.0
+    },
+    {
+      "metric": "cash_balance",
+      "period_end": "2025-07-31",
+      "value": 3435000.0
+    },
+    {
+      "metric": "total_debt",
+      "period_end": "2025-07-31",
+      "value": 105263000.0
+    },
+    {
+      "metric": "headcount",
+      "period_end": "2025-07-31",
+      "value": 157
+    },
+    {
+      "metric": "customer_count",
+      "period_end": "2025-07-31",
+      "value": 3576
+    },
+    {
+      "metric": "revenue",
+      "period_end": "2025-08-31",
+      "value": 4533000.0
+    },
+    {
+      "metric": "gross_profit",
+      "period_end": "2025-08-31",
+      "value": 3213000.0
+    },
+    {
+      "metric": "gross_margin_pct",
+      "period_end": "2025-08-31",
+      "value": 70.9
+    },
+    {
+      "metric": "ebitda",
+      "period_end": "2025-08-31",
+      "value": 789000.0
+    },
+    {
+      "metric": "ebitda_margin_pct",
+      "period_end": "2025-08-31",
+      "value": 17.4
+    },
+    {
+      "metric": "net_income",
+      "period_end": "2025-08-31",
+      "value": 365000.0
+    },
+    {
+      "metric": "operating_cash_flow",
+      "period_end": "2025-08-31",
+      "value": 614000.0
+    },
+    {
+      "metric": "capex",
+      "period_end": "2025-08-31",
+      "value": 96000.0
+    },
+    {
+      "metric": "cash_balance",
+      "period_end": "2025-08-31",
+      "value": 9815000.0
+    },
+    {
+      "metric": "total_debt",
+      "period_end": "2025-08-31",
+      "value": 102584000.0
+    },
+    {
+      "metric": "headcount",
+      "period_end": "2025-08-31",
+      "value": 200
+    },
+    {
+      "metric": "customer_count",
+      "period_end": "2025-08-31",
+      "value": 2551
+    },
+    {
+      "metric": "revenue",
+      "period_end": "2025-09-30",
+      "value": 5650000.0
+    },
+    {
+      "metric": "gross_profit",
+      "period_end": "2025-09-30",
+      "value": 4368000.0
+    },
+    {
+      "metric": "gross_margin_pct",
+      "period_end": "2025-09-30",
+      "value": 77.3
+    },
+    {
+      "metric": "ebitda",
+      "period_end": "2025-09-30",
+      "value": 1399000.0
+    },
+    {
+      "metric": "ebitda_margin_pct",
+      "period_end": "2025-09-30",
+      "value": 24.8
+    },
+    {
+      "metric": "net_income",
+      "period_end": "2025-09-30",
+      "value": 512000.0
+    },
+    {
+      "metric": "operating_cash_flow",
+      "period_end": "2025-09-30",
+      "value": 1412000.0
+    },
+    {
+      "metric": "capex",
+      "period_end": "2025-09-30",
+      "value": 266000.0
+    },
+    {
+      "metric": "cash_balance",
+      "period_end": "2025-09-30",
+      "value": 5912000.0
+    },
+    {
+      "metric": "total_debt",
+      "period_end": "2025-09-30",
+      "value": 104159000.0
+    },
+    {
+      "metric": "headcount",
+      "period_end": "2025-09-30",
+      "value": 259
+    },
+    {
+      "metric": "customer_count",
+      "period_end": "2025-09-30",
+      "value": 158
+    }
+  ]
+}

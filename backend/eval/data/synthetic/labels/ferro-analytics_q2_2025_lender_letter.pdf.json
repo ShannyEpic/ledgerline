@@ -1,0 +1,74 @@
+{
+  "document": "ferro-analytics_q2_2025_lender_letter.pdf",
+  "company": "Ferro Analytics",
+  "layout": "lender_letter",
+  "source": "synthetic",
+  "verified": true,
+  "kpis": [
+    {
+      "metric": "revenue",
+      "period_end": "2025-06-30",
+      "value": 5110000.0
+    },
+    {
+      "metric": "gross_profit",
+      "period_end": "2025-06-30",
+      "value": 2570000.0
+    },
+    {
+      "metric": "gross_margin_pct",
+      "period_end": "2025-06-30",
+      "value": 50.3
+    },
+    {
+      "metric": "ebitda",
+      "period_end": "2025-06-30",
+      "value": 860000.0
+    },
+    {
+      "metric": "ebitda_margin_pct",
+      "period_end": "2025-06-30",
+      "value": 16.8
+    },
+    {
+      "metric": "net_income",
+      "period_end": "2025-06-30",
+      "value": 460000.0
+    },
+    {
+      "metric": "operating_cash_flow",
+      "period_end": "2025-06-30",
+      "value": 870000.0
+    },
+    {
+      "metric": "capex",
+      "period_end": "2025-06-30",
+      "value": 90000.0
+    },
+    {
+      "metric": "cash_balance",
+      "period_end": "2025-06-30",
+      "value": 2450000.0
+    },
+    {
+      "metric": "total_debt",
+      "period_end": "2025-06-30",
+      "value": 30180000.0
+    },
+    {
+      "metric": "headcount",
+      "period_end": "2025-06-30",
+      "value": 76
+    },
+    {
+      "metric": "customer_count",
+      "period_end": "2025-06-30",
+      "value": 841
+    },
+    {
+      "metric": "arr",
+      "period_end": "2025-06-30",
+      "value": 18130000.0
+    }
+  ]
+}

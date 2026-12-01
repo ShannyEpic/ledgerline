@@ -1,0 +1,109 @@
+{
+  "document": "harbor-pet-brands_q2_2025_board_pack.pdf",
+  "company": "Harbor Pet Brands",
+  "layout": "board_pack",
+  "source": "synthetic",
+  "verified": true,
+  "kpis": [
+    {
+      "metric": "revenue",
+      "period_end": "2025-06-30",
+      "value": 11848000.0
+    },
+    {
+      "metric": "gross_profit",
+      "period_end": "2025-06-30",
+      "value": 5786000.0
+    },
+    {
+      "metric": "gross_margin_pct",
+      "period_end": "2025-06-30",
+      "value": 48.8
+    },
+    {
+      "metric": "ebitda",
+      "period_end": "2025-06-30",
+      "value": 1592000.0
+    },
+    {
+      "metric": "ebitda_margin_pct",
+      "period_end": "2025-06-30",
+      "value": 13.4
+    },
+    {
+      "metric": "net_income",
+      "period_end": "2025-06-30",
+      "value": 57000.0
+    },
+    {
+      "metric": "operating_cash_flow",
+      "period_end": "2025-06-30",
+      "value": 1515000.0
+    },
+    {
+      "metric": "capex",
+      "period_end": "2025-06-30",
+      "value": 346000.0
+    },
+    {
+      "metric": "cash_balance",
+      "period_end": "2025-06-30",
+      "value": 8288000.0
+    },
+    {
+      "metric": "total_debt",
+      "period_end": "2025-06-30",
+      "value": 70323000.0
+    },
+    {
+      "metric": "headcount",
+      "period_end": "2025-06-30",
+      "value": 138
+    },
+    {
+      "metric": "customer_count",
+      "period_end": "2025-06-30",
+      "value": 502
+    },
+    {
+      "metric": "revenue",
+      "period_end": "2024-06-30",
+      "value": 13918000.0
+    },
+    {
+      "metric": "gross_profit",
+      "period_end": "2024-06-30",
+      "value": 9501000.0
+    },
+    {
+      "metric": "gross_margin_pct",
+      "period_end": "2024-06-30",
+      "value": 68.3
+    },
+    {
+      "metric": "ebitda",
+      "period_end": "2024-06-30",
+      "value": 3810000.0
+    },
+    {
+      "metric": "ebitda_margin_pct",
+      "period_end": "2024-06-30",
+      "value": 27.4
+    },
+    {
+      "metric": "net_income",
+      "period_end": "2024-06-30",
+      "value": -1145000.0
+    },
+    {
+      "metric": "operating_cash_flow",
+      "period_end": "2024-06-30",
+      "value": 2792000.0
+    },
+    {
+      "metric": "capex",
+      "period_end": "2024-06-30",
+      "value": 167000.0
+    }
+  ]
+}

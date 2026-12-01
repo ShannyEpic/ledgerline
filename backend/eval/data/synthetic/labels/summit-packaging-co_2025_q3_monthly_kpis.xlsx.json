@@ -1,0 +1,189 @@
+{
+  "document": "summit-packaging-co_2025_q3_monthly_kpis.xlsx",
+  "company": "Summit Packaging Co.",
+  "layout": "kpi_workbook",
+  "source": "synthetic",
+  "verified": true,
+  "kpis": [
+    {
+      "metric": "revenue",
+      "period_end": "2025-07-31",
+      "value": 8495000.0
+    },
+    {
+      "metric": "gross_profit",
+      "period_end": "2025-07-31",
+      "value": 3050000.0
+    },
+    {
+      "metric": "gross_margin_pct",
+      "period_end": "2025-07-31",
+      "value": 35.9
+    },
+    {
+      "metric": "ebitda",
+      "period_end": "2025-07-31",
+      "value": 807000.0
+    },
+    {
+      "metric": "ebitda_margin_pct",
+      "period_end": "2025-07-31",
+      "value": 9.5
+    },
+    {
+      "metric": "net_income",
+      "period_end": "2025-07-31",
+      "value": 439000.0
+    },
+    {
+      "metric": "operating_cash_flow",
+      "period_end": "2025-07-31",
+      "value": 495000.0
+    },
+    {
+      "metric": "capex",
+      "period_end": "2025-07-31",
+      "value": 336000.0
+    },
+    {
+      "metric": "cash_balance",
+      "period_end": "2025-07-31",
+      "value": 13592000.0
+    },
+    {
+      "metric": "total_debt",
+      "period_end": "2025-07-31",
+      "value": 181921000.0
+    },
+    {
+      "metric": "headcount",
+      "period_end": "2025-07-31",
+      "value": 313
+    },
+    {
+      "metric": "customer_count",
+      "period_end": "2025-07-31",
+      "value": 2480
+    },
+    {
+      "metric": "revenue",
+      "period_end": "2025-08-31",
+      "value": 9057000.0
+    },
+    {
+      "metric": "gross_profit",
+      "period_end": "2025-08-31",
+      "value": 5637000.0
+    },
+    {
+      "metric": "gross_margin_pct",
+      "period_end": "2025-08-31",
+      "value": 62.2
+    },
+    {
+      "metric": "ebitda",
+      "period_end": "2025-08-31",
+      "value": 1242000.0
+    },
+    {
+      "metric": "ebitda_margin_pct",
+      "period_end": "2025-08-31",
+      "value": 13.7
+    },
+    {
+      "metric": "net_income",
+      "period_end": "2025-08-31",
+      "value": 151000.0
+    },
+    {
+      "metric": "operating_cash_flow",
+      "period_end": "2025-08-31",
+      "value": 827000.0
+    },
+    {
+      "metric": "capex",
+      "period_end": "2025-08-31",
+      "value": 97000.0
+    },
+    {
+      "metric": "cash_balance",
+      "period_end": "2025-08-31",
+      "value": 23197000.0
+    },
+    {
+      "metric": "total_debt",
+      "period_end": "2025-08-31",
+      "value": 180922000.0
+    },
+    {
+      "metric": "headcount",
+      "period_end": "2025-08-31",
+      "value": 337
+    },
+    {
+      "metric": "customer_count",
+      "period_end": "2025-08-31",
+      "value": 3864
+    },
+    {
+      "metric": "revenue",
+      "period_end": "2025-09-30",
+      "value": 7060000.0
+    },
+    {
+      "metric": "gross_profit",
+      "period_end": "2025-09-30",
+      "value": 5463000.0
+    },
+    {
+      "metric": "gross_margin_pct",
+      "period_end": "2025-09-30",
+      "value": 77.4
+    },
+    {
+      "metric": "ebitda",
+      "period_end": "2025-09-30",
+      "value": 726000.0
+    },
+    {
+      "metric": "ebitda_margin_pct",
+      "period_end": "2025-09-30",
+      "value": 10.3
+    },
+    {
+      "metric": "net_income",
+      "period_end": "2025-09-30",
+      "value": 312000.0
+    },
+    {
+      "metric": "operating_cash_flow",
+      "period_end": "2025-09-30",
+      "value": 446000.0
+    },
+    {
+      "metric": "capex",
+      "period_end": "2025-09-30",
+      "value": 146000.0
+    },
+    {
+      "metric": "cash_balance",
+      "period_end": "2025-09-30",
+      "value": 14272000.0
+    },
+    {
+      "metric": "total_debt",
+      "period_end": "2025-09-30",
+      "value": 199334000.0
+    },
+    {
+      "metric": "headcount",
+      "period_end": "2025-09-30",
+      "value": 410
+    },
+    {
+      "metric": "customer_count",
+      "period_end": "2025-09-30",
+      "value": 2269
+    }
+  ]
+}

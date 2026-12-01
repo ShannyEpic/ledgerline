@@ -1,0 +1,109 @@
+{
+  "document": "summit-packaging-co_q4_2025_board_pack.pdf",
+  "company": "Summit Packaging Co.",
+  "layout": "board_pack",
+  "source": "synthetic",
+  "verified": true,
+  "kpis": [
+    {
+      "metric": "revenue",
+      "period_end": "2025-12-31",
+      "value": 20761000.0
+    },
+    {
+      "metric": "gross_profit",
+      "period_end": "2025-12-31",
+      "value": 7619000.0
+    },
+    {
+      "metric": "gross_margin_pct",
+      "period_end": "2025-12-31",
+      "value": 36.7
+    },
+    {
+      "metric": "ebitda",
+      "period_end": "2025-12-31",
+      "value": 3393000.0
+    },
+    {
+      "metric": "ebitda_margin_pct",
+      "period_end": "2025-12-31",
+      "value": 16.3
+    },
+    {
+      "metric": "net_income",
+      "period_end": "2025-12-31",
+      "value": -269000.0
+    },
+    {
+      "metric": "operating_cash_flow",
+      "period_end": "2025-12-31",
+      "value": 2855000.0
+    },
+    {
+      "metric": "capex",
+      "period_end": "2025-12-31",
+      "value": 1230000.0
+    },
+    {
+      "metric": "cash_balance",
+      "period_end": "2025-12-31",
+      "value": 16345000.0
+    },
+    {
+      "metric": "total_debt",
+      "period_end": "2025-12-31",
+      "value": 76308000.0
+    },
+    {
+      "metric": "headcount",
+      "period_end": "2025-12-31",
+      "value": 251
+    },
+    {
+      "metric": "customer_count",
+      "period_end": "2025-12-31",
+      "value": 1449
+    },
+    {
+      "metric": "revenue",
+      "period_end": "2024-12-31",
+      "value": 23296000.0
+    },
+    {
+      "metric": "gross_profit",
+      "period_end": "2024-12-31",
+      "value": 8363000.0
+    },
+    {
+      "metric": "gross_margin_pct",
+      "period_end": "2024-12-31",
+      "value": 35.9
+    },
+    {
+      "metric": "ebitda",
+      "period_end": "2024-12-31",
+      "value": 4783000.0
+    },
+    {
+      "metric": "ebitda_margin_pct",
+      "period_end": "2024-12-31",
+      "value": 20.5
+    },
+    {
+      "metric": "net_income",
+      "period_end": "2024-12-31",
+      "value": 2221000.0
+    },
+    {
+      "metric": "operating_cash_flow",
+      "period_end": "2024-12-31",
+      "value": 4741000.0
+    },
+    {
+      "metric": "capex",
+      "period_end": "2024-12-31",
+      "value": 1107000.0
+    }
+  ]
+}

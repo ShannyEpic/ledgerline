@@ -1,0 +1,189 @@
+{
+  "document": "harbor-pet-brands_2025_q3_monthly_kpis.xlsx",
+  "company": "Harbor Pet Brands",
+  "layout": "kpi_workbook",
+  "source": "synthetic",
+  "verified": true,
+  "kpis": [
+    {
+      "metric": "revenue",
+      "period_end": "2025-07-31",
+      "value": 4549000.0
+    },
+    {
+      "metric": "gross_profit",
+      "period_end": "2025-07-31",
+      "value": 2533000.0
+    },
+    {
+      "metric": "gross_margin_pct",
+      "period_end": "2025-07-31",
+      "value": 55.7
+    },
+    {
+      "metric": "ebitda",
+      "period_end": "2025-07-31",
+      "value": 768000.0
+    },
+    {
+      "metric": "ebitda_margin_pct",
+      "period_end": "2025-07-31",
+      "value": 16.9
+    },
+    {
+      "metric": "net_income",
+      "period_end": "2025-07-31",
+      "value": -69000.0
+    },
+    {
+      "metric": "operating_cash_flow",
+      "period_end": "2025-07-31",
+      "value": 568000.0
+    },
+    {
+      "metric": "capex",
+      "period_end": "2025-07-31",
+      "value": 227000.0
+    },
+    {
+      "metric": "cash_balance",
+      "period_end": "2025-07-31",
+      "value": 4680000.0
+    },
+    {
+      "metric": "total_debt",
+      "period_end": "2025-07-31",
+      "value": 125387000.0
+    },
+    {
+      "metric": "headcount",
+      "period_end": "2025-07-31",
+      "value": 248
+    },
+    {
+      "metric": "customer_count",
+      "period_end": "2025-07-31",
+      "value": 108
+    },
+    {
+      "metric": "revenue",
+      "period_end": "2025-08-31",
+      "value": 4681000.0
+    },
+    {
+      "metric": "gross_profit",
+      "period_end": "2025-08-31",
+      "value": 3224000.0
+    },
+    {
+      "metric": "gross_margin_pct",
+      "period_end": "2025-08-31",
+      "value": 68.9
+    },
+    {
+      "metric": "ebitda",
+      "period_end": "2025-08-31",
+      "value": 367000.0
+    },
+    {
+      "metric": "ebitda_margin_pct",
+      "period_end": "2025-08-31",
+      "value": 7.8
+    },
+    {
+      "metric": "net_income",
+      "period_end": "2025-08-31",
+      "value": 152000.0
+    },
+    {
+      "metric": "operating_cash_flow",
+      "period_end": "2025-08-31",
+      "value": 232000.0
+    },
+    {
+      "metric": "capex",
+      "period_end": "2025-08-31",
+      "value": 249000.0
+    },
+    {
+      "metric": "cash_balance",
+      "period_end": "2025-08-31",
+      "value": 7601000.0
+    },
+    {
+      "metric": "total_debt",
+      "period_end": "2025-08-31",
+      "value": 74334000.0
+    },
+    {
+      "metric": "headcount",
+      "period_end": "2025-08-31",
+      "value": 187
+    },
+    {
+      "metric": "customer_count",
+      "period_end": "2025-08-31",
+      "value": 3835
+    },
+    {
+      "metric": "revenue",
+      "period_end": "2025-09-30",
+      "value": 5061000.0
+    },
+    {
+      "metric": "gross_profit",
+      "period_end": "2025-09-30",
+      "value": 3067000.0
+    },
+    {
+      "metric": "gross_margin_pct",
+      "period_end": "2025-09-30",
+      "value": 60.6
+    },
+    {
+      "metric": "ebitda",
+      "period_end": "2025-09-30",
+      "value": 352000.0
+    },
+    {
+      "metric": "ebitda_margin_pct",
+      "period_end": "2025-09-30",
+      "value": 7.0
+    },
+    {
+      "metric": "net_income",
+      "period_end": "2025-09-30",
+      "value": 96000.0
+    },
+    {
+      "metric": "operating_cash_flow",
+      "period_end": "2025-09-30",
+      "value": 376000.0
+    },
+    {
+      "metric": "capex",
+      "period_end": "2025-09-30",
+      "value": 296000.0
+    },
+    {
+      "metric": "cash_balance",
+      "period_end": "2025-09-30",
+      "value": 5528000.0
+    },
+    {
+      "metric": "total_debt",
+      "period_end": "2025-09-30",
+      "value": 59829000.0
+    },
+    {
+      "metric": "headcount",
+      "period_end": "2025-09-30",
+      "value": 140
+    },
+    {
+      "metric": "customer_count",
+      "period_end": "2025-09-30",
+      "value": 2615
+    }
+  ]
+}

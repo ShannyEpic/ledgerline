@@ -1,0 +1,69 @@
+{
+  "document": "northwind-logistics_q2_2025_lender_letter.pdf",
+  "company": "Northwind Logistics",
+  "layout": "lender_letter",
+  "source": "synthetic",
+  "verified": true,
+  "kpis": [
+    {
+      "metric": "revenue",
+      "period_end": "2025-06-30",
+      "value": 12040000.0
+    },
+    {
+      "metric": "gross_profit",
+      "period_end": "2025-06-30",
+      "value": 4770000.0
+    },
+    {
+      "metric": "gross_margin_pct",
+      "period_end": "2025-06-30",
+      "value": 39.6
+    },
+    {
+      "metric": "ebitda",
+      "period_end": "2025-06-30",
+      "value": 1630000.0
+    },
+    {
+      "metric": "ebitda_margin_pct",
+      "period_end": "2025-06-30",
+      "value": 13.5
+    },
+    {
+      "metric": "net_income",
+      "period_end": "2025-06-30",
+      "value": 790000.0
+    },
+    {
+      "metric": "operating_cash_flow",
+      "period_end": "2025-06-30",
+      "value": 1320000.0
+    },
+    {
+      "metric": "capex",
+      "period_end": "2025-06-30",
+      "value": 700000.0
+    },
+    {
+      "metric": "cash_balance",
+      "period_end": "2025-06-30",
+      "value": 3140000.0
+    },
+    {
+      "metric": "total_debt",
+      "period_end": "2025-06-30",
+      "value": 83940000.0
+    },
+    {
+      "metric": "headcount",
+      "period_end": "2025-06-30",
+      "value": 138
+    },
+    {
+      "metric": "customer_count",
+      "period_end": "2025-06-30",
+      "value": 3391
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "document": "brightline-dental-partners_q3_2025_board_pack.pdf",
+  "company": "Brightline Dental Partners",
+  "layout": "board_pack",
+  "source": "synthetic",
+  "verified": true,
+  "kpis": [
+    {
+      "metric": "revenue",
+      "period_end": "2025-09-30",
+      "value": 14756000.0
+    },
+    {
+      "metric": "gross_profit",
+      "period_end": "2025-09-30",
+      "value": 5079000.0
+    },
+    {
+      "metric": "gross_margin_pct",
+      "period_end": "2025-09-30",
+      "value": 34.4
+    },
+    {
+      "metric": "ebitda",
+      "period_end": "2025-09-30",
+      "value": 886000.0
+    },
+    {
+      "metric": "ebitda_margin_pct",
+      "period_end": "2025-09-30",
+      "value": 6.0
+    },
+    {
+      "metric": "net_income",
+      "period_end": "2025-09-30",
+      "value": -227000.0
+    },
+    {
+      "metric": "operating_cash_flow",
+      "period_end": "2025-09-30",
+      "value": 577000.0
+    },
+    {
+      "metric": "capex",
+      "period_end": "2025-09-30",
+      "value": 416000.0
+    },
+    {
+      "metric": "cash_balance",
+      "period_end": "2025-09-30",
+      "value": 3416000.0
+    },
+    {
+      "metric": "total_debt",
+      "period_end": "2025-09-30",
+      "value": 141755000.0
+    },
+    {
+      "metric": "headcount",
+      "period_end": "2025-09-30",
+      "value": 204
+    },
+    {
+      "metric": "customer_count",
+      "period_end": "2025-09-30",
+      "value": 648
+    },
+    {
+      "metric": "revenue",
+      "period_end": "2024-09-30",
+      "value": 14513000.0
+    },
+    {
+      "metric": "gross_profit",
+      "period_end": "2024-09-30",
+      "value": 11023000.0
+    },
+    {
+      "metric": "gross_margin_pct",
+      "period_end": "2024-09-30",
+      "value": 76.0
+    },
+    {
+      "metric": "ebitda",
+      "period_end": "2024-09-30",
+      "value": 2794000.0
+    },
+    {
+      "metric": "ebitda_margin_pct",
+      "period_end": "2024-09-30",
+      "value": 19.3
+    },
+    {
+      "metric": "net_income",
+      "period_end": "2024-09-30",
+      "value": 141000.0
+    },
+    {
+      "metric": "operating_cash_flow",
+      "period_end": "2024-09-30",
+      "value": 1838000.0
+    },
+    {
+      "metric": "capex",
+      "period_end": "2024-09-30",
+      "value": 499000.0
+    }
+  ]
+}

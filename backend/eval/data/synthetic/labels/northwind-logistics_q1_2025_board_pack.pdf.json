@@ -1,0 +1,109 @@
+{
+  "document": "northwind-logistics_q1_2025_board_pack.pdf",
+  "company": "Northwind Logistics",
+  "layout": "board_pack",
+  "source": "synthetic",
+  "verified": true,
+  "kpis": [
+    {
+      "metric": "revenue",
+      "period_end": "2025-03-31",
+      "value": 11366000.0
+    },
+    {
+      "metric": "gross_profit",
+      "period_end": "2025-03-31",
+      "value": 4426000.0
+    },
+    {
+      "metric": "gross_margin_pct",
+      "period_end": "2025-03-31",
+      "value": 38.9
+    },
+    {
+      "metric": "ebitda",
+      "period_end": "2025-03-31",
+      "value": 2310000.0
+    },
+    {
+      "metric": "ebitda_margin_pct",
+      "period_end": "2025-03-31",
+      "value": 20.3
+    },
+    {
+      "metric": "net_income",
+      "period_end": "2025-03-31",
+      "value": -765000.0
+    },
+    {
+      "metric": "operating_cash_flow",
+      "period_end": "2025-03-31",
+      "value": 2005000.0
+    },
+    {
+      "metric": "capex",
+      "period_end": "2025-03-31",
+      "value": 321000.0
+    },
+    {
+      "metric": "cash_balance",
+      "period_end": "2025-03-31",
+      "value": 2957000.0
+    },
+    {
+      "metric": "total_debt",
+      "period_end": "2025-03-31",
+      "value": 79807000.0
+    },
+    {
+      "metric": "headcount",
+      "period_end": "2025-03-31",
+      "value": 301
+    },
+    {
+      "metric": "customer_count",
+      "period_end": "2025-03-31",
+      "value": 1816
+    },
+    {
+      "metric": "revenue",
+      "period_end": "2024-03-31",
+      "value": 10535000.0
+    },
+    {
+      "metric": "gross_profit",
+      "period_end": "2024-03-31",
+      "value": 4537000.0
+    },
+    {
+      "metric": "gross_margin_pct",
+      "period_end": "2024-03-31",
+      "value": 43.1
+    },
+    {
+      "metric": "ebitda",
+      "period_end": "2024-03-31",
+      "value": 1909000.0
+    },
+    {
+      "metric": "ebitda_margin_pct",
+      "period_end": "2024-03-31",
+      "value": 18.1
+    },
+    {
+      "metric": "net_income",
+      "period_end": "2024-03-31",
+      "value": -656000.0
+    },
+    {
+      "metric": "operating_cash_flow",
+      "period_end": "2024-03-31",
+      "value": 1685000.0
+    },
+    {
+      "metric": "capex",
+      "period_end": "2024-03-31",
+      "value": 604000.0
+    }
+  ]
+}

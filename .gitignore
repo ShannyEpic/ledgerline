@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+build/
+
+# Local data
+*.db
+.storage/
+.env
+backend/eval/results/
+# Real portfolio-company reports are confidential: label them here, never commit them.
+backend/eval/data/private/
+
+# Node
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+
+.DS_Store

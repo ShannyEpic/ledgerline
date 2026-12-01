@@ -1,0 +1,69 @@
+{
+  "document": "harbor-pet-brands_q2_2025_lender_letter.pdf",
+  "company": "Harbor Pet Brands",
+  "layout": "lender_letter",
+  "source": "synthetic",
+  "verified": true,
+  "kpis": [
+    {
+      "metric": "revenue",
+      "period_end": "2025-06-30",
+      "value": 12710000.0
+    },
+    {
+      "metric": "gross_profit",
+      "period_end": "2025-06-30",
+      "value": 8510000.0
+    },
+    {
+      "metric": "gross_margin_pct",
+      "period_end": "2025-06-30",
+      "value": 67.0
+    },
+    {
+      "metric": "ebitda",
+      "period_end": "2025-06-30",
+      "value": 1570000.0
+    },
+    {
+      "metric": "ebitda_margin_pct",
+      "period_end": "2025-06-30",
+      "value": 12.4
+    },
+    {
+      "metric": "net_income",
+      "period_end": "2025-06-30",
+      "value": 120000.0
+    },
+    {
+      "metric": "operating_cash_flow",
+      "period_end": "2025-06-30",
+      "value": 1080000.0
+    },
+    {
+      "metric": "capex",
+      "period_end": "2025-06-30",
+      "value": 350000.0
+    },
+    {
+      "metric": "cash_balance",
+      "period_end": "2025-06-30",
+      "value": 2900000.0
+    },
+    {
+      "metric": "total_debt",
+      "period_end": "2025-06-30",
+      "value": 66190000.0
+    },
+    {
+      "metric": "headcount",
+      "period_end": "2025-06-30",
+      "value": 351
+    },
+    {
+      "metric": "customer_count",
+      "period_end": "2025-06-30",
+      "value": 3042
+    }
+  ]
+}

@@ -1,0 +1,204 @@
+{
+  "document": "ferro-analytics_2025_q3_monthly_kpis.xlsx",
+  "company": "Ferro Analytics",
+  "layout": "kpi_workbook",
+  "source": "synthetic",
+  "verified": true,
+  "kpis": [
+    {
+      "metric": "revenue",
+      "period_end": "2025-07-31",
+      "value": 1422000.0
+    },
+    {
+      "metric": "gross_profit",
+      "period_end": "2025-07-31",
+      "value": 1092000.0
+    },
+    {
+      "metric": "gross_margin_pct",
+      "period_end": "2025-07-31",
+      "value": 76.8
+    },
+    {
+      "metric": "ebitda",
+      "period_end": "2025-07-31",
+      "value": 275000.0
+    },
+    {
+      "metric": "ebitda_margin_pct",
+      "period_end": "2025-07-31",
+      "value": 19.3
+    },
+    {
+      "metric": "net_income",
+      "period_end": "2025-07-31",
+      "value": -58000.0
+    },
+    {
+      "metric": "operating_cash_flow",
+      "period_end": "2025-07-31",
+      "value": 203000.0
+    },
+    {
+      "metric": "capex",
+      "period_end": "2025-07-31",
+      "value": 50000.0
+    },
+    {
+      "metric": "cash_balance",
+      "period_end": "2025-07-31",
+      "value": 3807000.0
+    },
+    {
+      "metric": "total_debt",
+      "period_end": "2025-07-31",
+      "value": 29937000.0
+    },
+    {
+      "metric": "headcount",
+      "period_end": "2025-07-31",
+      "value": 84
+    },
+    {
+      "metric": "customer_count",
+      "period_end": "2025-07-31",
+      "value": 2183
+    },
+    {
+      "metric": "arr",
+      "period_end": "2025-07-31",
+      "value": 20933000.0
+    },
+    {
+      "metric": "revenue",
+      "period_end": "2025-08-31",
+      "value": 1699000.0
+    },
+    {
+      "metric": "gross_profit",
+      "period_end": "2025-08-31",
+      "value": 747000.0
+    },
+    {
+      "metric": "gross_margin_pct",
+      "period_end": "2025-08-31",
+      "value": 44.0
+    },
+    {
+      "metric": "ebitda",
+      "period_end": "2025-08-31",
+      "value": 311000.0
+    },
+    {
+      "metric": "ebitda_margin_pct",
+      "period_end": "2025-08-31",
+      "value": 18.3
+    },
+    {
+      "metric": "net_income",
+      "period_end": "2025-08-31",
+      "value": 154000.0
+    },
+    {
+      "metric": "operating_cash_flow",
+      "period_end": "2025-08-31",
+      "value": 317000.0
+    },
+    {
+      "metric": "capex",
+      "period_end": "2025-08-31",
+      "value": 29000.0
+    },
+    {
+      "metric": "cash_balance",
+      "period_end": "2025-08-31",
+      "value": 1338000.0
+    },
+    {
+      "metric": "total_debt",
+      "period_end": "2025-08-31",
+      "value": 27929000.0
+    },
+    {
+      "metric": "headcount",
+      "period_end": "2025-08-31",
+      "value": 107
+    },
+    {
+      "metric": "customer_count",
+      "period_end": "2025-08-31",
+      "value": 1025
+    },
+    {
+      "metric": "arr",
+      "period_end": "2025-08-31",
+      "value": 18513000.0
+    },
+    {
+      "metric": "revenue",
+      "period_end": "2025-09-30",
+      "value": 1371000.0
+    },
+    {
+      "metric": "gross_profit",
+      "period_end": "2025-09-30",
+      "value": 630000.0
+    },
+    {
+      "metric": "gross_margin_pct",
+      "period_end": "2025-09-30",
+      "value": 46.0
+    },
+    {
+      "metric": "ebitda",
+      "period_end": "2025-09-30",
+      "value": 119000.0
+    },
+    {
+      "metric": "ebitda_margin_pct",
+      "period_end": "2025-09-30",
+      "value": 8.7
+    },
+    {
+      "metric": "net_income",
+      "period_end": "2025-09-30",
+      "value": 40000.0
+    },
+    {
+      "metric": "operating_cash_flow",
+      "period_end": "2025-09-30",
+      "value": 127000.0
+    },
+    {
+      "metric": "capex",
+      "period_end": "2025-09-30",
+      "value": 58000.0
+    },
+    {
+      "metric": "cash_balance",
+      "period_end": "2025-09-30",
+      "value": 2218000.0
+    },
+    {
+      "metric": "total_debt",
+      "period_end": "2025-09-30",
+      "value": 22145000.0
+    },
+    {
+      "metric": "headcount",
+      "period_end": "2025-09-30",
+      "value": 97
+    },
+    {
+      "metric": "customer_count",
+      "period_end": "2025-09-30",
+      "value": 1955
+    },
+    {
+      "metric": "arr",
+      "period_end": "2025-09-30",
+      "value": 17386000.0
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "document": "cobalt-health-systems_q2_2025_board_pack.pdf",
+  "company": "Cobalt Health Systems",
+  "layout": "board_pack",
+  "source": "synthetic",
+  "verified": true,
+  "kpis": [
+    {
+      "metric": "revenue",
+      "period_end": "2025-06-30",
+      "value": 7317000.0
+    },
+    {
+      "metric": "gross_profit",
+      "period_end": "2025-06-30",
+      "value": 4682000.0
+    },
+    {
+      "metric": "gross_margin_pct",
+      "period_end": "2025-06-30",
+      "value": 64.0
+    },
+    {
+      "metric": "ebitda",
+      "period_end": "2025-06-30",
+      "value": 1396000.0
+    },
+    {
+      "metric": "ebitda_margin_pct",
+      "period_end": "2025-06-30",
+      "value": 19.1
+    },
+    {
+      "metric": "net_income",
+      "period_end": "2025-06-30",
+      "value": 211000.0
+    },
+    {
+      "metric": "operating_cash_flow",
+      "period_end": "2025-06-30",
+      "value": 1156000.0
+    },
+    {
+      "metric": "capex",
+      "period_end": "2025-06-30",
+      "value": 380000.0
+    },
+    {
+      "metric": "cash_balance",
+      "period_end": "2025-06-30",
+      "value": 7407000.0
+    },
+    {
+      "metric": "total_debt",
+      "period_end": "2025-06-30",
+      "value": 49785000.0
+    },
+    {
+      "metric": "headcount",
+      "period_end": "2025-06-30",
+      "value": 98
+    },
+    {
+      "metric": "customer_count",
+      "period_end": "2025-06-30",
+      "value": 288
+    },
+    {
+      "metric": "arr",
+      "period_end": "2025-06-30",
+      "value": 34700000.0
+    },
+    {
+      "metric": "revenue",
+      "period_end": "2024-06-30",
+      "value": 6577000.0
+    },
+    {
+      "metric": "gross_profit",
+      "period_end": "2024-06-30",
+      "value": 3853000.0
+    },
+    {
+      "metric": "gross_margin_pct",
+      "period_end": "2024-06-30",
+      "value": 58.6
+    },
+    {
+      "metric": "ebitda",
+      "period_end": "2024-06-30",
+      "value": 1380000.0
+    },
+    {
+      "metric": "ebitda_margin_pct",
+      "period_end": "2024-06-30",
+      "value": 21.0
+    },
+    {
+      "metric": "net_income",
+      "period_end": "2024-06-30",
+      "value": 32000.0
+    },
+    {
+      "metric": "operating_cash_flow",
+      "period_end": "2024-06-30",
+      "value": 1322000.0
+    },
+    {
+      "metric": "capex",
+      "period_end": "2024-06-30",
+      "value": 357000.0
+    }
+  ]
+}

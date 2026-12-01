@@ -1,0 +1,69 @@
+{
+  "document": "brightline-dental-partners_q2_2025_lender_letter.pdf",
+  "company": "Brightline Dental Partners",
+  "layout": "lender_letter",
+  "source": "synthetic",
+  "verified": true,
+  "kpis": [
+    {
+      "metric": "revenue",
+      "period_end": "2025-06-30",
+      "value": 17780000.0
+    },
+    {
+      "metric": "gross_profit",
+      "period_end": "2025-06-30",
+      "value": 12150000.0
+    },
+    {
+      "metric": "gross_margin_pct",
+      "period_end": "2025-06-30",
+      "value": 68.3
+    },
+    {
+      "metric": "ebitda",
+      "period_end": "2025-06-30",
+      "value": 2910000.0
+    },
+    {
+      "metric": "ebitda_margin_pct",
+      "period_end": "2025-06-30",
+      "value": 16.4
+    },
+    {
+      "metric": "net_income",
+      "period_end": "2025-06-30",
+      "value": -630000.0
+    },
+    {
+      "metric": "operating_cash_flow",
+      "period_end": "2025-06-30",
+      "value": 2630000.0
+    },
+    {
+      "metric": "capex",
+      "period_end": "2025-06-30",
+      "value": 480000.0
+    },
+    {
+      "metric": "cash_balance",
+      "period_end": "2025-06-30",
+      "value": 13130000.0
+    },
+    {
+      "metric": "total_debt",
+      "period_end": "2025-06-30",
+      "value": 125820000.0
+    },
+    {
+      "metric": "headcount",
+      "period_end": "2025-06-30",
+      "value": 261
+    },
+    {
+      "metric": "customer_count",
+      "period_end": "2025-06-30",
+      "value": 1533
+    }
+  ]
+}

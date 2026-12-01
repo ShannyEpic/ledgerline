@@ -1,0 +1,74 @@
+{
+  "document": "cobalt-health-systems_q2_2025_lender_letter.pdf",
+  "company": "Cobalt Health Systems",
+  "layout": "lender_letter",
+  "source": "synthetic",
+  "verified": true,
+  "kpis": [
+    {
+      "metric": "revenue",
+      "period_end": "2025-06-30",
+      "value": 8800000.0
+    },
+    {
+      "metric": "gross_profit",
+      "period_end": "2025-06-30",
+      "value": 5570000.0
+    },
+    {
+      "metric": "gross_margin_pct",
+      "period_end": "2025-06-30",
+      "value": 63.3
+    },
+    {
+      "metric": "ebitda",
+      "period_end": "2025-06-30",
+      "value": 1610000.0
+    },
+    {
+      "metric": "ebitda_margin_pct",
+      "period_end": "2025-06-30",
+      "value": 18.3
+    },
+    {
+      "metric": "net_income",
+      "period_end": "2025-06-30",
+      "value": -40000.0
+    },
+    {
+      "metric": "operating_cash_flow",
+      "period_end": "2025-06-30",
+      "value": 1280000.0
+    },
+    {
+      "metric": "capex",
+      "period_end": "2025-06-30",
+      "value": 300000.0
+    },
+    {
+      "metric": "cash_balance",
+      "period_end": "2025-06-30",
+      "value": 4030000.0
+    },
+    {
+      "metric": "total_debt",
+      "period_end": "2025-06-30",
+      "value": 34840000.0
+    },
+    {
+      "metric": "headcount",
+      "period_end": "2025-06-30",
+      "value": 78
+    },
+    {
+      "metric": "customer_count",
+      "period_end": "2025-06-30",
+      "value": 1844
+    },
+    {
+      "metric": "arr",
+      "period_end": "2025-06-30",
+      "value": 29410000.0
+    }
+  ]
+}
